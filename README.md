@@ -6,16 +6,6 @@ and inspect weakly connected components and airport degree distributions.
 
 ## Run the application
 
-Launch the desktop GUI from PowerShell:
-
-```powershell
-py gui.py
-```
-
-Use the tabs to find routes, count reachable airports, and explore components,
-hubs, and degree distributions. The GUI opens the bundled dataset by default.
-It uses Tkinter, which is included with the standard Windows Python installer.
-
 Use Python 3.10 or newer. The application and unit tests use the standard library.
 
 ```sh
@@ -25,6 +15,7 @@ python main.py data/airports.dat data/routes.dat
 | Command | Result |
 | --- | --- |
 | `route SBN LHR` | Shortest route by distance, including the airport sequence |
+| `cheapest SBN LHR` | Lowest estimated total fare in USD, including the airport sequence |
 | `reach SBN` | Number of airports reachable from South Bend by minimum legs |
 | `components` | Distribution of weak component sizes, including isolated airports |
 | `hubs 5` | Five airports with the highest combined in-degree and out-degree |
@@ -34,13 +25,18 @@ python main.py data/airports.dat data/routes.dat
 Pass repeated `-c` flags to run commands in a script.
 
 ```sh
-python main.py data/airports.dat data/routes.dat -c "route SBN LHR" -c "hubs 3"
+python main.py data/airports.dat data/routes.dat -c "route SBN LHR" -c "cheapest SBN LHR"
 ```
 
 The bundled [OpenFlights data](data/README.md) produces 6,072 airports and
 36,708 directed routes. The shortest South Bend to Heathrow route in this graph is
 SBN → DTW → LHR at 6,295.9 km. Route distances sum the great-circle distance of
 each leg. The historical data describes a route network from 2014.
+
+The bundled route data has no ticket prices. The app estimates a one-way fare
+for each leg as $35 plus $0.12 per kilometer, rounded to the nearest cent.
+`cheapest` sums those estimates across all legs, so extra connections can
+make a shorter route more expensive.
 
 ## Data structures and bootstrap
 

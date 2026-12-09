@@ -1,0 +1,78 @@
+Here is your complete, structured **1-Page Project Proposal** for the **Network Graph Analytics & Route Optimization Engine**, fully aligned with the CSE 20312 Final Project Guidelines and the Fall 2026 course schedule.
+
+---
+
+# **1-Page Project Proposal: CSE 20312 Final Project**
+
+### **1. Project Title & Domain Goal**
+* **Project Title**: **Network Graph Analytics & Route Optimization Engine**
+* **Domain Goal**: Build a Python-based graph analytics application that parses real-world network data (such as the OpenFlights airport and flight route dataset or public transit GTFS route networks). The engine computes single-source shortest routes, network reachability, isolated connected components, and hub node degree distributions.
+
+---
+
+### **2. Relevant zyBook Chapters & Schedule Topics**
+* **Graph Representation (Adjacency Lists)**: **zyBook Chapter 11 (Sections 11.3, 11.5, 11.11)** / **Schedule Reading 31 & HW10A**. Used to construct dictionary-based adjacency list structures (`dict[int, list[int]]` or `dict[str, dict[str, int]]`) for memory-efficient sparse graph representation.
+* **Breadth-First Search (BFS) & Graph Traversal**: **zyBook Chapter 11 (Sections 11.6, 11.9)** / **Schedule Reading 32 & HW10A**. Used to extract connected components, measure unweighted hop counts, and check node reachability using a queue frontier (`collections.deque`).
+* **Dijkstra's Shortest Path Algorithm**: **zyBook Chapter 11 (Sections 11.10, 11.12, 11.13, 11.18)** / **Schedule Reading 33 & HW10B**. Used for weighted shortest path routing across distance/cost edges.
+* **Heaps & Priority Queues**: **zyBook Chapter 10 (Sections 10.1, 10.6, 10.7)** / **Schedule Reading 28 & HW09**. Used via Python's `heapq` module to manage frontier extractions in Dijkstra's algorithm in \\(\mathcal{O}((V + E) \log V)\\) time.
+
+---
+
+### **3. Data Sources**
+* **Primary Dataset**: OpenFlights public route dataset (`routes.csv` and `airports.csv`) or GTFS public transit edge lists.
+* **Data Availability & Verification**: Pre-formatted CSV edge lists mapping origin airport/station IDs, destination IDs, distance weights, and metadata (city names, coordinates) are freely available and easily loadable in Python.
+
+---
+
+### **4. Core Data Structure(s) & High-Level Libraries**
+* **Core Custom Implementations**:
+  * **`AdjacencyListGraph`**: Custom graph class building on `read_adjacency_list` and `read_graph` from HW10A/HW10B.
+  * **`BFSComponentWalker`**: Custom connected component generator using BFS with frontier queue and visited set tracking (`walk_graph`, `find_groups`).
+  * **`DijkstraPathFinder`**: Custom single-source shortest path solver using `heapq` priority queue (`find_cheapest_flight_plan`, `generate_flight_path`).
+* **High-Level External Libraries**:
+  * **`networkx`**: Used to validate path outputs and benchmark execution times against library functions (`networkx.shortest_path`).
+  * **`matplotlib`**: Used to plot empirical runtime scaling curves (Execution Time vs. Graph Size \\(V + E\\)).
+
+---
+
+### **5. Bootstrap Subproject Activity**
+To fulfill the requirement of understanding underlying data structure mechanics before relying on high-level libraries:
+1. **Homework Extension**: Extends completed **HW10A** (`read_adjacency_list`, `walk_graph`, `find_groups`) and **HW10B** (`read_graph`, `find_cheapest_flight_plan`, `generate_flight_path`).
+2. **Implementation & Profiling**: Adapt your custom dictionary-based adjacency list, BFS traversal, and `heapq`-based Dijkstra pathfinder to scale up to the real-world dataset.
+3. **Library Benchmarking**: Run a comparative benchmark comparing execution time and path accuracy between your custom algorithms and NetworkX (`networkx.shortest_path`) across subgraphs ranging from \\(V = 100\\) to \\(V = 10,000\\) vertices.
+4. **Timeline Constraint**: Per course rules, this bootstrap activity starts **after** completing HW10B (due Mon, Nov 30).
+
+---
+
+### **6. 10–15 Hour Milestone Timeline**
+
+| Milestone Phase | Target Hours | Schedule Window | Core Deliverables |
+| :--- | :---: | :---: | :--- |
+| **Phase 1: Dataset Parsing & Graph Loader** | 3.0 Hours | **Mon, Nov 30 – Wed, Dec 2**<br>*(After HW10B due Nov 30)* | Implement CSV reader parsing real-world edge lists into `AdjacencyListGraph` and node metadata maps. |
+| **Phase 2: Analytics Engine & Bootstrap Profiling** | 3.5 Hours | **Wed, Dec 2 – Fri, Dec 4** | Adapt HW10A BFS (`find_groups`) for component extraction and HW10B Dijkstra for shortest paths; compare against `networkx`. |
+| **Phase 3: `unittest` Suite & Big-O Scaling Benchmarks** | 3.5 Hours | **Fri, Dec 4 – Sun, Dec 6** | Write Python `unittest` suite using `io.StringIO` mocks; generate `matplotlib` Big-O runtime plots. |
+| **Phase 4: CLI Interface & Video Demo Recording** | 3.0 Hours | **Sun, Dec 6 – Tue, Dec 8**<br>*(Before Dec 7/9 submission)* | Build interactive command-line loop; record 2–5 minute video demo prior to final project deadline. |
+| **Total Estimated Effort** | **13.0 Hours** | **Nov 30 – Dec 8** | Fits comfortably within the required **10–15 hour target**. |
+
+---
+
+### **7. `unittest` & Performance Analysis Plan**
+* **`unittest` Suite Plan** (using Python's `unittest` module and `io.StringIO` mocks, matching HW10 test patterns):
+  * **Graph Loading & Bounds**: Test adjacency list construction on valid edge files, empty inputs, and missing node IDs.
+  * **BFS Component Search**: Verify correct connected component isolation on multi-cluster graphs.
+  * **Dijkstra Invariants & Path Reconstruction**: Test single-node source/destination queries, unreachable node pairs, weighted path cost accuracy, and recursive path generator yield ordering.
+* **Performance Analysis Plan**:
+  * **Theoretical Complexity**: Compare theoretical bounds of custom BFS (\\(\mathcal{O}(V + E)\\)) and Min-Heap Dijkstra (\\(\mathcal{O}((V + E) \log V)\\)) against a naive matrix traversal (\\(\mathcal{O}(V^2)\\)).
+  * **Empirical Benchmarking**: Measure execution times across increasing subgraph sizes (\\(V = 100, 500, 1000, 5000, 10000\\)) and plot runtime curves using `matplotlib`.
+
+---
+
+### **8. Risks & Fallback Plan**
+* **Risk 1**: Real-world dataset contains disconnected subgraphs or dirty data (missing coordinates, unparseable lines).
+  * *Fallback*: Use pre-cleaned subset data (e.g., US domestic airports only) or filter out disconnected nodes during graph construction using `walk_graph`.
+* **Risk 2**: All-pairs shortest path calculations take too long to run during interactive queries.
+  * *Fallback*: Restrict real-time queries to single-source Dijkstra searches and compute global metrics offline.
+
+---
+
+How does this proposal look to you? If everything aligns with what you want to build, you can use this as your submission plan!

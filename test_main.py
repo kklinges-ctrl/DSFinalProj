@@ -1,7 +1,8 @@
 import io
 import unittest
+from contextlib import redirect_stdout
 
-from main import (AdjacencyListGraph, degrees, dijkstra, haversine, hop_counts,
+from main import (AdjacencyListGraph, NetworkShell, degrees, dijkstra, haversine, hop_counts,
                   load_openflights, shortest_route, weak_components)
 
 
@@ -58,6 +59,21 @@ class SearchTests(unittest.TestCase):
     def test_weighted_path_and_stale_heap_items(self):
         self.assertEqual(shortest_route(self.edges, "A", "C"), (5, ["A", "B", "C"]))
         self.assertEqual(dijkstra(self.edges, "A")[0], {"A": 0, "B": 2, "C": 5, "D": 3})
+
+    def test_cheapest_route_can_differ_from_shortest_route(self):
+        graph = AdjacencyListGraph()
+        graph.add_route("AAA", "BBB", 200)
+        graph.add_route("BBB", "CCC", 200)
+        graph.add_route("AAA", "CCC", 500)
+        shell = NetworkShell(graph)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            shell.onecmd("route AAA CCC")
+            shell.onecmd("cheapest AAA CCC")
+        self.assertEqual(output.getvalue().splitlines(), [
+            "AAA -> BBB -> CCC | 400.0 km | 2 legs",
+            "AAA -> CCC | $95.00 USD estimated | 1 legs",
+        ])
 
     def test_same_airport_and_unreachable(self):
         self.assertEqual(shortest_route(self.edges, "F", "F"), (0, ["F"]))

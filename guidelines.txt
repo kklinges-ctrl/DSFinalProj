@@ -1,0 +1,73 @@
+# CSE 20312 Final Project Guidelines
+
+## Goal
+
+Build a computer application that uses material from Data Structures to explore a topic that interests you. It could be a data analysis on a subject you care about, a tool, a game, or something else. The project is intentionally open-ended.
+
+## Using AI
+
+* AI use is not only allowed but encouraged. In particular, we want you to become comfortable using AI to **plan** a project.
+* You may use AI to help find data sets and libraries, and to generate code.
+* Even if AI writes much of your code, you need a thorough understanding of the core technologies in your application. The bootstrap subproject (below) is how you build that understanding.
+
+## Implementation
+
+* Implementation should generally be in Python. You may use another language if you have a good reason.
+* Your final implementation may use libraries and modules rather than implementing every data structure and algorithm from scratch. For example, Pandas and plotting libraries are fine for a data analysis project.
+
+## Bootstrap Subproject
+
+Your project must include a small **bootstrap subproject** that gives you hands-on understanding of a core technology in your application. This can be:
+
+* Manual experimentation with a library or technique,
+* A **guided implementation** with AI, where the AI explains each step and you write the code yourself, or
+* An **extension of a homework assignment** (often the best choice; see below).
+
+If your final application relies on libraries, the bootstrap should help you appreciate how they work inside. For example, if you use a Pandas DataFrame, explore how indexing and grouping relate to the hash tables and sorting algorithms covered in this course.
+
+### Extending a Homework
+
+You already build core data structures by hand in the homework, so a bootstrap can often start from your own completed homework and connect it to your project. Good extensions compare your implementation with a library version, measure performance, scale up to your project's real data, or add new operations. For example:
+
+| Homework                   | Possible bootstrap extension                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| HW04 spelling checker (C)  | Port the sorted-array set to Python and compare binary search with a Python `set` on your data                                       |
+| HW06 hash table (C)        | Compare your word counts and timings with Python `dict`, `collections.Counter`, or pandas `value_counts `                            |
+| HW07 priority queue        | Compare your O(N) linked-list priority queue with `heapq` on your project's workload                                                 |
+| HW09 AVL tree map          | Run your map on your project's data, or add ordered operations a `dict` can't do efficiently (range queries, min/max, k-th smallest) |
+| HW10 heap and Huffman code | Compare your heap with `heapq`; compress your project's data                                                                         |
+| HW11 graph algorithms      | Run your Dijkstra or BFS on your project's graph and compare with `networkx `                                                        |
+
+Rules for homework extensions:
+
+* Start the extension only **after you have completed the homework**, building on your own solution. You're welcome to finish a homework early to get started; otherwise, plan your timeline around the homework's due date.
+* The extension must add something new; resubmitting the homework doesn't count.
+* Only the extension counts toward your 10–15 hours.
+
+## Scope and Effort
+
+* Expect to spend about **10–15 hours** actively working on the project.
+* Part of your planning is scoping the project to fit that time. Your plan takes the form of the one-page proposal described below. A good plan has a minimal working version first, plus optional extensions if time permits.
+
+## Deliverables and Due Date
+
+* Your project, along with a **2–5 minute video demo**, is due on Mon, Dec 7 or Wed, Dec 9 (the exact date will be announced).
+* Individual 15-minute oral exams with the professor or a grad TA follow on Dec 9–11\. They focus mostly on course content, with a few questions about your project.
+
+## Planning Your Project with the Notebook
+
+Plan your project in five steps. Work through them one at a time, and make the key decisions yourself.
+
+1. **Project Ideas &amp; Course Concepts:** Brainstorm 2–3 project ideas in your area of interest. For each idea, identify the zyBook chapters and course schedule topics it relates to (e.g., zyBook Chapter 7: Hash Tables; Chapter 12: Graphs and Dijkstra's shortest path), and check that any data it needs is actually available.
+2. **High-Level Libraries vs. Bootstrap Subproject:** If an idea uses external Python libraries (such as pandas, networkx, matplotlib, or pygame), propose a bootstrap subproject where you implement or profile the underlying data structure mechanics yourself (manually or AI-guided) before or alongside using the library. Consider whether the bootstrap can extend one of your homework assignments.
+3. **Scoping:** Scope the feature set to fit comfortably in 10–15 hours, with a minimal working version first and optional extensions.
+4. **Testing &amp; Analysis:** Identify specific components to test with Python's `unittest` module and the key Big-O performance comparisons to measure.
+5. **Summary Proposal:** Once you've agreed on a plan, produce a one-page project proposal with these sections:
+  * Project Title &amp; Domain Goal
+  * Relevant zyBook Chapters &amp; Schedule Topics
+  * Data Sources
+  * Core Data Structure(s) &amp; High-Level Libraries
+  * Bootstrap Subproject Activity
+  * 10–15 Hour Milestone Timeline, with dates that work around homework due dates and exams on the course schedule, a bootstrap that starts after you complete any homework it extends, and time to record the video demo
+  * unittest &amp; Performance Analysis Plan
+  * Risks &amp; Fallback Plan

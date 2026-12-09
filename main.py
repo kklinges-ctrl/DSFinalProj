@@ -13,10 +13,12 @@ class AdjacencyListGraph:
     def __init__(self):
         # Map each airport to its outgoing destinations and leg distances in km.
         self.edges = {}
+        self.fares = {}  # Same directed legs, weighted in US cents.
         self.airports = {}
 
     def add_airport(self, code, name=""):
         self.edges.setdefault(code, {})
+        self.fares.setdefault(code, {})
         self.airports[code] = name
 
     def add_route(self, source, target, distance):
@@ -27,6 +29,9 @@ class AdjacencyListGraph:
         routes = self.edges[source]
         # Multiple airline records can describe the same directed leg.
         routes[target] = min(distance, routes.get(target, distance))
+        # The dataset has no fares. Estimate $35 plus $0.12 per km per leg.
+        self.fares.setdefault(source, {})[target] = 3500 + round(12 * routes[target])
+        self.fares.setdefault(target, {})
 
 
 def haversine(start, end):
@@ -106,9 +111,9 @@ def weak_components(edges):
 
 def dijkstra(edges, origin, destination=None):
     """Extend the heap-based homework search with best-known distances."""
-    distances = {origin: 0.0}
+    distances = {origin: 0}
     predecessors = {}
-    frontier = [(0.0, origin)]
+    frontier = [(0, origin)]
     while frontier:
         distance, current = heappop(frontier)
         # A shorter path can leave an old entry in the heap.
@@ -174,17 +179,24 @@ class NetworkShell(cmd.Cmd):
 
     def do_route(self, line):
         """route ORIGIN DESTINATION — Find the shortest route by distance."""
-        # Split the two airport identifiers from the command's argument text.
+        self.show_route("route", line, self.graph.edges, lambda km: f"{km:,.1f} km")
+
+    def do_cheapest(self, line):
+        """cheapest ORIGIN DESTINATION — Find the lowest estimated fare in USD."""
+        self.show_route("cheapest", line, self.graph.fares,
+                        lambda cents: f"${cents / 100:,.2f} USD estimated")
+
+    def show_route(self, command, line, weights, format_total):
         codes = shlex.split(line)
         if len(codes) != 2:
-            raise ValueError("usage: route ORIGIN DESTINATION")
+            raise ValueError(f"usage: {command} ORIGIN DESTINATION")
         origin, destination = map(self.airport, codes)
-        result = shortest_route(self.graph.edges, origin, destination)
+        result = shortest_route(weights, origin, destination)
         if result is None:
             print(f"No directed route from {origin} to {destination}.")
             return
-        distance, path = result
-        print(f"{' -> '.join(path)} | {distance:,.1f} km | {len(path) - 1} legs")
+        total, path = result
+        print(f"{' -> '.join(path)} | {format_total(total)} | {len(path) - 1} legs")
 
     def do_reach(self, line):
         """reach ORIGIN — Count reachable airports by minimum flight legs."""
