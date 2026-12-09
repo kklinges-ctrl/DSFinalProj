@@ -21,6 +21,10 @@ class AdjacencyListGraph:
         self.fares.setdefault(code, {})
         self.airports[code] = name
 
+    def airport_name(self, code):
+        """Return the airport name for a code. Raise KeyError if it is unknown."""
+        return self.airports[code.strip().upper()]
+
     def add_route(self, source, target, distance):
         if not math.isfinite(distance) or distance < 0:
             raise ValueError("distance must be finite and nonnegative")
@@ -180,6 +184,11 @@ class NetworkShell(cmd.Cmd):
     def do_route(self, line):
         """route ORIGIN DESTINATION — Find the shortest route by distance."""
         self.show_route("route", line, self.graph.edges, lambda km: f"{km:,.1f} km")
+
+    def do_airport(self, line):
+        """airport CODE — Look up an airport by its code."""
+        code = self.airport(line.strip())
+        print(self.graph.airport_name(code))
 
     def do_cheapest(self, line):
         """cheapest ORIGIN DESTINATION — Find the lowest estimated fare in USD."""

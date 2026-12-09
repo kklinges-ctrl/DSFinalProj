@@ -17,6 +17,7 @@ python main.py data/airports.dat data/routes.dat
 | `route SBN LHR` | Shortest route by distance, including the airport sequence |
 | `cheapest SBN LHR` | Lowest estimated total fare in USD, including the airport sequence |
 | `reach SBN` | Number of airports reachable from South Bend by minimum legs |
+| `airport SBN` | Airport name for the given code |
 | `components` | Distribution of weak component sizes, including isolated airports |
 | `hubs 5` | Five airports with the highest combined in-degree and out-degree |
 | `degrees` | Separate inbound and outbound degree distributions |
